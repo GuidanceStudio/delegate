@@ -133,3 +133,24 @@ missing, the Codex trust message. It refuses to run from a source checkout
 **Done when:** `tests/run.sh` is green and, under a scratch home, copying the
 folder, `setup`, `setup --check` and a second `setup` leave the settings file
 byte-identical.
+
+---
+
+## M18: Default to DeepSeek V4.1 Flash 1214 ✅
+
+**Why:** OpenRouter listed `deepseek/deepseek-v4.1-flash-1214` on 2026-12-14. It
+accepts the efforts max, high, low and none, and runs on `cloudflare`
+($0.15/M input, $0.60/M output); DeepSeek's own endpoint is excluded because it
+refuses zero data retention and trains on paid traffic.
+
+**Approach:** the new id replaces 1017 as the default and the first preset
+(low, high, max). 1017 stays a preset, so it remains selectable.
+
+**Tasks:**
+- [x] T1 — tests: defaults move to 1214, preset levels updated
+- [x] T2 — `delegate/bin/delegate`: `DEFAULT_MODEL`, `PRESET_IDS`, `preset_levels`
+- [x] T3 — `delegate/SKILL.md`, `README.md`
+- [x] Commit & push; `sync.sh --apply delegate`
+
+**Done when:** `tests/run.sh` is green and the installed `delegate model` reports
+`openrouter/deepseek/deepseek-v4.1-flash-1214` at `high`.
